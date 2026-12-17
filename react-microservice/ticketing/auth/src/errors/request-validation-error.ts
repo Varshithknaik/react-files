@@ -4,7 +4,7 @@ import { CustomError } from './custom-error'
 export class RequestValidationError extends CustomError {
   statusCode = 400
   constructor(public errors: ValidationError[]) {
-    super()
+    super('Invalid request parameters')
 
     // Only needed for extending built in classes
     Object.setPrototypeOf(this, RequestValidationError.prototype)
